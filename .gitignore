@@ -1,0 +1,5 @@
+/extension_run_all.out
+/codes/datasets/
+/codes/results/splits/
+/codes/results/**/*.png
+/codes/results/analysis_outputs_models/val/

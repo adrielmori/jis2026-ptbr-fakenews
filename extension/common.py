@@ -182,11 +182,6 @@ def load_encoder(cfg: dict, encoder: str) -> EncoderData:
     return EncoderData(np.vstack(Xs), pd.concat(metas, ignore_index=True))
 
 
-def load_texts(cfg: dict) -> pd.Series:
-    df = pd.read_parquet(rpath(cfg, "unified_dataset"), columns=["idx", "text_no_url"])
-    return df.set_index("idx")["text_no_url"]
-
-
 # ----------------------------------------------------------------------------
 # Scores / metrics
 # ----------------------------------------------------------------------------

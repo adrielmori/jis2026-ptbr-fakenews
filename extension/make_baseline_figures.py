@@ -110,12 +110,10 @@ def load_published(cfg) -> dict:
     st = rpath(cfg, "published_stats_dir")
     d = {}
     d["report_test"] = pd.read_csv(ao / "test/test_detailed_model_report.csv")
-    d["report_all"] = pd.read_csv(ao / "combined_detailed_model_report_all_splits.csv")
     d["ci_test"] = pd.read_csv(ao / "test/test_bootstrap_confidence_intervals.csv")
     d["mcnemar"] = pd.read_csv(ao / "test/test_pairwise_mcnemar_results.csv")
     d["pearson"] = pd.read_csv(ao / "test/test_pairwise_pearson_correctness.csv")
     d["agreement"] = pd.read_csv(ao / "test/test_sample_level_agreement_distribution.csv")
-    d["cdf"] = pd.read_csv(ao / "test/test_cumulative_distribution_tables.csv")
     ps = pd.read_csv(ao / "test/test_standardized_predictions_per_sample.csv", dtype=str,
                      usecols=["source_group", "source_name", "idx", "y_true_raw", "y_pred_raw", "y_true", "y_pred", "excluded_from_metrics"])
     ps["excluded_from_metrics"] = ps.excluded_from_metrics.str.lower().eq("true")
@@ -126,7 +124,6 @@ def load_published(cfg) -> dict:
     ps.loc[cl, "y_pred"] = ps.loc[cl, "y_pred_raw"].astype(int).map(LABEL_NAMES)
     d["per_sample"] = ps
     d["report_test"] = recompute_report(ps, d["report_test"])
-    d["undefined"] = pd.read_csv(ao / "test/test_zero_shot_undefined_exclusions.csv")
     for split in ("test", "val"):
         d[f"t4_{split}"] = pd.read_csv(st / f"{split}_classifier_embedding_mean_macro_f1.csv").set_index("classifier")
         d[f"t4std_{split}"] = pd.read_csv(st / f"{split}_classifier_embedding_std_macro_f1.csv").set_index("classifier")
@@ -136,9 +133,8 @@ def load_published(cfg) -> dict:
         d[f"ranking_{split}"] = pd.read_csv(st / f"{split}_model_average_ranking.csv")
         d[f"holm_{split}"] = pd.read_csv(st / f"{split}_wilcoxon_posthoc_holm.csv")
         d[f"by_dataset_{split}"] = pd.read_csv(st / f"{split}_macro_f1_by_dataset_model.csv").set_index("dataset_id")
-    d["results"] = pd.read_csv(rpath(cfg, "published_results"))
     d["test_preds"] = pd.read_csv(rpath(cfg, "published_test_predictions"))
-    d["unified"] = pd.read_parquet(rpath(cfg, "unified_dataset"), columns=["idx", "dataset_id", "label", "text_no_url"])
+    d["corpus_metadata"] = pd.read_parquet(rpath(cfg, "corpus_metadata"))
     d["splits"] = pd.concat([pd.read_csv(rpath(cfg, "splits_dir") / f"{s}_split.csv", usecols=["idx", "dataset_id", "label"]).assign(split=s)
                              for s in ("train", "val", "test")], ignore_index=True)
     return d
@@ -153,8 +149,7 @@ def model_order(report: pd.DataFrame) -> list[str]:
 
 # ----------------------------------------------------------------------------- figures
 def fig_corpus_overview(d, datasets, out_dir, dpi, log):
-    u = d["unified"].copy()
-    u["n_tokens"] = u.text_no_url.fillna("").astype(str).str.split().str.len()
+    u = d["corpus_metadata"]
     counts = u.groupby(["dataset_id", "label"]).size().unstack(fill_value=0)
     order = counts.sum(axis=1).sort_values(ascending=True).index.tolist()
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 3.1), gridspec_kw={"width_ratios": [1.15, 1]})
@@ -751,6 +746,10 @@ def main() -> None:
         stats = fig_corpus_overview(d, datasets, fig_dir, dpi, log)
         split_ct = fig_split_composition(d, datasets, fig_dir, dpi, log)
         stats.to_csv(res_dir / "corpus_statistics.csv")
+        by_class = d["corpus_metadata"].groupby(["dataset_id", "label"]).n_tokens.agg(
+            n="size", mean_whitespace_tokens="mean"
+        )
+        by_class.to_csv(res_dir / "corpus_lengths_by_class.csv")
 
     with step_timer(cfg, log, SCRIPT, "classical in-distribution figures"):
         fig_table4_heatmaps(d, fig_dir, dpi, log)

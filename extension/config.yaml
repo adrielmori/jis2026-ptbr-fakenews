@@ -1,8 +1,8 @@
 # All paths are relative to the repository root (the parent of extension/).
 paths:
   embeddings_dir: codes/results/embeddings
-  splits_dir: codes/results/splits
-  unified_dataset: codes/datasets/Unified_PTBR_FakeNews.parquet
+  splits_dir: extension/data/splits
+  corpus_metadata: extension/data/corpus_metadata.parquet
   published_results: codes/results/classical_models/classical_models_results.csv
   published_test_predictions: codes/results/classical_models/classical_models_test_predictions.csv
   published_val_predictions: codes/results/classical_models/classical_models_val_predictions.csv
@@ -55,7 +55,6 @@ calibration:
 errors:
   top_k_per_corpus: 30
   high_confidence_threshold: 0.90
-  text_chars: 300
   umap:
     pca_components: 50
     n_neighbors: 40

@@ -2,7 +2,7 @@
 
 Outputs (extension/results/errors/):
   best_pipeline.json                 which pipeline / which probability source was used
-  high_confidence_errors.csv         30 most confident errors per corpus (id, corpus, label, prediction, confidence, text[:300])
+  high_confidence_errors.csv         30 most confident errors per corpus (id, corpus, label, prediction, confidence)
   high_confidence_error_rates.csv    fraction of high-confidence (>= 0.90) errors per class and per corpus
   umap_coordinates.csv               2-D UMAP of the best encoder's embedding space + corpus + LODO hit/miss
 """
@@ -18,7 +18,7 @@ import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import normalize
 
-from common import LABEL_NAMES, load_config, load_encoder, load_texts, model_id, rpath, setup_logging, step_timer
+from common import LABEL_NAMES, load_config, load_encoder, model_id, rpath, setup_logging, step_timer
 
 SCRIPT = "run_errors"
 
@@ -57,14 +57,12 @@ def main() -> None:
         log.info("best LODO pipeline: %s (mean macro-F1 %.4f); probabilities: %s", best_id, best.mean_macro_f1, source)
 
     with step_timer(cfg, log, SCRIPT, "high-confidence errors"):
-        texts = load_texts(cfg)
         err = df[~df.correct].copy()
-        err["text_300"] = err.idx.map(texts).astype(str).str.replace(r"\s+", " ", regex=True).str.slice(0, ecfg["text_chars"])
         err["label"] = err.true_label_id.map(LABEL_NAMES)
         err["prediction"] = err.pred_label_id.map(LABEL_NAMES)
         top = (err.sort_values(["held_out_dataset", "confidence"], ascending=[True, False])
                .groupby("held_out_dataset").head(ecfg["top_k_per_corpus"]))
-        top = top[["idx", "held_out_dataset", "label", "prediction", "confidence", "prob_real", "text_300"]].rename(
+        top = top[["idx", "held_out_dataset", "label", "prediction", "confidence", "prob_real"]].rename(
             columns={"idx": "id", "held_out_dataset": "corpus"})
         top.insert(0, "pipeline", best_id)
         top.to_csv(out_dir / "high_confidence_errors.csv", index=False)

@@ -50,7 +50,7 @@ def main() -> None:
     with step_timer(cfg, log, SCRIPT, "corpus counts vs unified dataset and splits"):
         meta = pd.concat([pd.read_csv(rpath(cfg, "embeddings_dir") / cfg["encoders"][0] / f"{s}_metadata.csv")
                           for s in ("train", "val", "test")], ignore_index=True)
-        uni = pd.read_parquet(rpath(cfg, "unified_dataset"), columns=["idx", "dataset_id", "label"])
+        uni = pd.read_parquet(rpath(cfg, "corpus_metadata"), columns=["idx", "dataset_id"])
         all_ds = sorted(set(meta.dataset_id) | set(uni.dataset_id))
         counts = meta.groupby(["dataset_id"]).size().rename("n_embedded").reindex(all_ds).to_frame()
         counts["n_unified"] = uni.groupby("dataset_id").size().reindex(all_ds)
@@ -83,7 +83,7 @@ def main() -> None:
                 mm = sp.merge(m, on="idx", suffixes=("_split", "_meta"))
                 if (mm.label_id_split != mm.label_id_meta).any():
                     issues.append(f"split file {s}: label mismatch with metadata")
-        lines += ["Split files (codes/results/splits) match the embedding metadata: "
+        lines += ["Split files (extension/data/splits) match the embedding metadata: "
                   + ("yes" if not any("split file" in i for i in issues) else "NO"), ""]
 
     with step_timer(cfg, log, SCRIPT, "hyper-parameters and published predictions"):
