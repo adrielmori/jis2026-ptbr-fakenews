@@ -8,6 +8,8 @@ The [revision snapshot](https://github.com/adrielmori/jis2026-ptbr-fakenews/tree
 
 The downstream inputs do not require acquisition of the original texts. To reconstruct the corpora or extract embeddings again from raw text, obtain the source datasets under their respective authors' licensing and access conditions, and prepare the formats documented in [the corpus source notes](data/README.md) and `codes/00-dataset-create.ipynb`. The notebook records the inherited mappings and text fields; the exact prepared versions and raw-text reconstruction have not been independently verified for every corpus. IDs join the released predictions to the metadata. Access to Git LFS objects requires a working Git LFS installation and network access or a local object cache. No human-subject data were collected in these computational experiments.
 
+See the [corpus sources, licensing and redistributed artifacts table](../README.md#corpus-sources-licensing-and-redistributed-artifacts) for each corpus's source-text terms, the encoder licenses, and the status and scope of the redistributed embeddings, metadata and predictions.
+
 From the repository root:
 
 ```bash
