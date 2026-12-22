@@ -1,0 +1,2 @@
+scenario,n_models,n_units,alpha,statistic,p_value,kendall_w,significant
+lodo_revisado,32,10,0.05,30.94090909090903,0.4691931526556844,0.09980938416422268,False

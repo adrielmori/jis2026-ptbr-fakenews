@@ -6,6 +6,9 @@ This is the reproducibility package for the JIS 2027 manuscript. It includes the
 
 - [Manuscript figure and table index](extension/FIGURES.md)
 - [Reproduction instructions](extension/README.md)
+- [Revised P2: grouped nested LODO](resultados_locais/p2/relatorio.md)
+- [Revised P3: validation-selected triage](resultados_locais/p3/relatorio.md)
+- [Data and code availability text for the revised manuscript](extension/MANUSCRIPT_REPRODUCIBILITY.md)
 - [Main findings](extension/SUMMARY.md)
 - [Corpus metadata and sources](extension/data/README.md)
 

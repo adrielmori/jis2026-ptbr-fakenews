@@ -1,0 +1,136 @@
+{
+  "grids": {
+    "decision_tree": {
+      "clf__criterion": [
+        "gini",
+        "entropy"
+      ],
+      "clf__max_depth": [
+        null,
+        10,
+        20,
+        30
+      ],
+      "clf__min_samples_split": [
+        2,
+        5,
+        10
+      ]
+    },
+    "gaussian_nb": {
+      "clf__var_smoothing": [
+        1e-09,
+        1e-08
+      ]
+    },
+    "gradient_boosting": {
+      "clf__learning_rate": [
+        0.1
+      ],
+      "clf__max_depth": [
+        3
+      ],
+      "clf__n_estimators": [
+        100,
+        200
+      ]
+    },
+    "knn": {
+      "clf__metric": [
+        "minkowski"
+      ],
+      "clf__n_neighbors": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "clf__weights": [
+        "uniform",
+        "distance"
+      ]
+    },
+    "linearsvc": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "logreg": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "clf__solver": [
+        "liblinear",
+        "lbfgs"
+      ]
+    },
+    "random_forest": {
+      "clf__max_depth": [
+        null,
+        20
+      ],
+      "clf__min_samples_split": [
+        2
+      ],
+      "clf__n_estimators": [
+        200,
+        500
+      ]
+    },
+    "svc_rbf": {
+      "clf__C": [
+        1.0,
+        10.0
+      ],
+      "clf__gamma": [
+        "scale"
+      ]
+    }
+  },
+  "inner_folds": 3,
+  "inputs_sha256": {
+    "codes/01-ml-approach.ipynb": "bce9fbbec05a243998143faf33874478522ed6de940dcfa50e6c2e8e52b68842",
+    "codes/results/embeddings/albertina_ptbr_100m/test_embeddings.npy": "a1751d34557a572a3be0d869091dd25d343969577a7df7499e6eefd628827639",
+    "codes/results/embeddings/albertina_ptbr_100m/test_metadata.csv": "e42b554bf4cb9fcd6aeaf6a019ccf4cff8ffeacd610945eaa9f9166847eceb72",
+    "codes/results/embeddings/albertina_ptbr_100m/train_embeddings.npy": "27c70a21cecdf6cce89b9cee990817611c20bb8746af25f71aeb77ccf57916e9",
+    "codes/results/embeddings/albertina_ptbr_100m/train_metadata.csv": "862cc51ffdd7e6d2c0fb853c4fe95ad48ed0329e9dfa7131c6958c6db706f61d",
+    "codes/results/embeddings/albertina_ptbr_100m/val_embeddings.npy": "194f8e1aeb1efef3b891151b64e02dc3089ef107b7153278d0c979b76090bec2",
+    "codes/results/embeddings/albertina_ptbr_100m/val_metadata.csv": "0661ea142fdadbb49fb9fcfa4c76966cd0b488749c7ed2887419dd4efbf16c0a",
+    "codes/results/embeddings/albertina_ptbr_900m/test_embeddings.npy": "f92c2fc8bcd971150384c2d4de5b4c9b4956d576a4b29336d9f271b6365638c0",
+    "codes/results/embeddings/albertina_ptbr_900m/test_metadata.csv": "d600b987ffc92170dabdb61c02b7d86d1534c23dbad411217c99c86533a5c94f",
+    "codes/results/embeddings/albertina_ptbr_900m/train_embeddings.npy": "1b1d20e3c2228208be6761199ef32b5b6c808ff4ab88c2994f541025a325badf",
+    "codes/results/embeddings/albertina_ptbr_900m/train_metadata.csv": "66519cd757999b7457324923ed7f23a5828eb0a7ea21aec44074a7a1f1c16df8",
+    "codes/results/embeddings/albertina_ptbr_900m/val_embeddings.npy": "e5f068a7019bf7adfb729ec160c17cd8777548704872e497111d884f4c14efed",
+    "codes/results/embeddings/albertina_ptbr_900m/val_metadata.csv": "522a6d591c2c90beddedd1ad86916e4fca5ee51928ec5f0b75a9a1ca7578ece0",
+    "codes/results/embeddings/bertimbau_base/test_embeddings.npy": "94e5927ef9cd56a2d4502b4a05034446ddeb078c8ee49045ca2f2d8d98c483f8",
+    "codes/results/embeddings/bertimbau_base/test_metadata.csv": "4bbbb08e187807d311e568105104e6713eae71376cd725413164ef91e7bd4816",
+    "codes/results/embeddings/bertimbau_base/train_embeddings.npy": "3978d2f622bf8c0f50454019374b2bab2bd48ef62b04f3a1fda668303522dc0c",
+    "codes/results/embeddings/bertimbau_base/train_metadata.csv": "222f6fa168e31da95a0efe813321186a2e391364da9fb3d35a0095f20e26e657",
+    "codes/results/embeddings/bertimbau_base/val_embeddings.npy": "b6151b91b9de0c084bcf389d585dd8f769e551af0cc3a1c7cc35227ee36dca3f",
+    "codes/results/embeddings/bertimbau_base/val_metadata.csv": "68b6a2c19e91cf0a299b9cfe035d9fb09cab359127632741d16d6b62a88bfae4",
+    "codes/results/embeddings/bertimbau_large/test_embeddings.npy": "1250656020871d08fe2a3c397ce89608cb4097698f45dbdf38fae7d13f7bbe61",
+    "codes/results/embeddings/bertimbau_large/test_metadata.csv": "46399b908c1c632c85807e531cf9e33656e5f9c8905ffa2801192a3fb72957bd",
+    "codes/results/embeddings/bertimbau_large/train_embeddings.npy": "cff67e7b97f9854a5b9525fd202a0c3e0f127c5dfbe2e05fa9ff4ee4710c75b1",
+    "codes/results/embeddings/bertimbau_large/train_metadata.csv": "a07f9695601ecf79021c483ece7a5599072c5b6169346d173dc460eb7aa24f77",
+    "codes/results/embeddings/bertimbau_large/val_embeddings.npy": "d43ccee511b965674033e083fc118355a626c945f9d62c72f4c02cda119e0980",
+    "codes/results/embeddings/bertimbau_large/val_metadata.csv": "485615b7a625060c6fda5258728f0501ebad5cca5a54a587fc680aef13e98e82",
+    "extension/common.py": "797f2ba5967791e259a36b9819e1dbae0f29b68d0a5f8f5041317a3a59a3a35e",
+    "extension/config.yaml": "d939129afff01257bc62ec51ba7230b3252b25534e2af7f3a8f5821e99d07f69",
+    "extension/gpu_svc.py": "53d9141c00c0fe24477df178a6686494e5a236f784c8b9405d3dbee39b9f6d58",
+    "resultados_locais/p2/executar_p2.py": "4fba596ab93331fb7b9a6882c0c5e0b961b84d63f15900d662de1285a3887b56"
+  },
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "python": "3.12.1",
+  "scoring": "mean fold macro-F1",
+  "seed": 42,
+  "sklearn": "1.5.2",
+  "svc_backend": "gpu",
+  "tie_break": "first candidate in ParameterGrid order"
+}

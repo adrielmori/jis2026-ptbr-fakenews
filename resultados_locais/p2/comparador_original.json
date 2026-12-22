@@ -1,0 +1,10 @@
+{
+    "commit":  "5b570d4afc48ecaefaaca9963c95daa4d0e8bcc0",
+    "protocolo":  "P2 full publicado",
+    "sha256":  {
+                   "extension/results/lodo/lodo_raw.csv":  "59037bf4c9540048d919a537cb6f2520ff53d4232cce31cb47cfa0dcfe2b2771",
+                   "extension/results/lodo/lodo_vs_indist.csv":  "b89db0a214d5a1bb784c9b36e6023a9d756fc2fa515157d615a4f9412616f6c5",
+                   "extension/results/predictions/lodo_predictions.parquet":  "165b1f21c28f6ba719562ce45edcbf8eb499b6f8172f372d714d6dbf2ed86df5",
+                   "codes/results/classical_models/classical_models_results.csv":  "a2f71ddc3ad1e127f97c1dbf974184ca21d0d195d6782447809928abb956ec12"
+               }
+}
