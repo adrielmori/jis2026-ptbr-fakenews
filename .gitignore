@@ -3,3 +3,6 @@
 /codes/results/splits/
 /codes/results/**/*.png
 /codes/results/analysis_outputs_models/val/
+/resultados_locais/p2/
+/resultados_locais/revisao_paralela/
+/resultados_locais/p3/
